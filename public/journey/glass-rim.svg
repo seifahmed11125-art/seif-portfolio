@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="115 94 216 168" width="216" height="168" fill="none" stroke-linecap="round">
+  <!-- Two edge reflections for the same contour. The middle piece flips,
+       so its highlight starts on the opposite side. -->
+  <defs>
+    <path id="edge" d="M161 94H319Q331 94 331 106V124C331 155 307 177.4 278 177.4H127Q115 177.4 115 165V140C115 114.6 135.6 94 161 94Z"/>
+    <clipPath id="cut"><use xlink:href="#edge"/></clipPath>
+    <radialGradient id="left" cx=".05" cy="0" r=".84">
+      <stop stop-color="#fcfff3" stop-opacity=".98"/>
+      <stop offset=".55" stop-color="#e3ffba" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ceff96" stop-opacity=".08"/>
+    </radialGradient>
+    <radialGradient id="right" xlink:href="#left" cx=".96"/>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="115" y="94" width="216" height="84" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="115" y="94" width="216" height="84" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="glint" filterUnits="userSpaceOnUse" x="115" y="94" width="216" height="84" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1"/>
+    </filter>
+    <g id="rim">
+      <use xlink:href="#edge" stroke="#b7f397" stroke-width="20" opacity=".64" filter="url(#soft)"/>
+      <use xlink:href="#edge" stroke="#e7ffd7" stroke-width="2.7" opacity=".62" filter="url(#glint)"/>
+      <path d="M131 171H274Q306 171 320 144" stroke="#e0ffc0" stroke-width="1.6" opacity=".46" filter="url(#glint)"/>
+      <use xlink:href="#edge" stroke="#ddffc6" stroke-width="1.3" opacity=".7"/>
+    </g>
+    <path id="sweep" d="M120 139C120 115 139 99 164 99H218"/>
+    <path id="corner" d="M264 99H310Q326 99 326 111V120"/>
+  </defs>
+  <g clip-path="url(#cut)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#edge" stroke="url(#left)" stroke-width="16" opacity=".81" filter="url(#glow)"/>
+    <use xlink:href="#sweep" stroke="#fbfff3" stroke-width="6" opacity=".54" filter="url(#glow)"/>
+    <use xlink:href="#sweep" stroke="url(#left)" stroke-width="3.8" opacity=".96" filter="url(#glint)"/>
+    <path d="M123 125Q130 106 151 101" stroke="#fff" stroke-width="2" opacity=".93" filter="url(#glint)"/>
+  </g>
+  <g transform="translate(0 84)" clip-path="url(#cut)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#edge" stroke="url(#right)" stroke-width="16" opacity=".81" filter="url(#glow)"/>
+    <use xlink:href="#corner" stroke="#fbfff3" stroke-width="6" opacity=".54" filter="url(#glow)"/>
+    <use xlink:href="#corner" stroke="url(#right)" stroke-width="3.8" opacity=".96" filter="url(#glint)"/>
+    <path d="M290 99H313Q325 99 326 110" stroke="#fff" stroke-width="2" opacity=".93" filter="url(#glint)"/>
+  </g>
+</svg>

@@ -230,3 +230,26 @@ test('mobile scroll bursts share one pending journey frame and leave no idle ren
     assert.ok([...f.doc.querySelectorAll('.station')].filter(station => station.style.willChange !== 'auto').length <= 2)
   } finally { f.close() }
 })
+
+test('desktop navigation updates labels without replacing the glass arrows', () => {
+  const f = fixture(1440, 900)
+  try {
+    const back = f.doc.querySelector('.journey-back')
+    const next = f.doc.querySelector('.journey-next')
+    const arrow = back.querySelector('svg')
+    assert.ok(arrow && next.querySelector('svg'))
+    f.app.goTo(1)
+    f.tick()
+    assert.equal(back.textContent, 'Home')
+    assert.equal(next.textContent, 'Services')
+    next.click()
+    f.tick()
+    assert.equal(back.textContent, 'About')
+    assert.equal(next.textContent, 'Portfolio')
+    assert.equal(back.querySelector('svg'), arrow)
+    back.click()
+    f.tick()
+    assert.equal(f.app.snapshot().station, 1)
+    assert.equal(f.pendingFrames(), 0)
+  } finally { f.close() }
+})

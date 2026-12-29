@@ -84,7 +84,7 @@ export function fixture(width, height, { coarse = true, reduced = false, page = 
   }
 }
 
-export const sourceStyles = ['journey.css', 'journey-hero.css', 'journey-mobile.css'].map(file => postcss.parse(fs.readFileSync(new URL('../../src/styles/' + file, import.meta.url))))
+export const sourceStyles = ['journey.css', 'journey-hero.css', 'journey-mobile.css', 'journey-glass.css'].map(file => postcss.parse(fs.readFileSync(new URL('../../src/styles/' + file, import.meta.url))))
 
 function specificity(selector) {
   let score = 0, rest = selector

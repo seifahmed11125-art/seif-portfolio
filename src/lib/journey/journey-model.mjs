@@ -20,6 +20,15 @@ export class JourneyController{
   goTo(index){this.target=clamp(index,0,4);if(Math.abs(this.target-this.progress)>.001)this.direction=Math.sign(this.target-this.progress);}
   nudge(delta){if(!delta)return;this.direction=Math.sign(delta);this.target=clamp(this.target+delta,0,4);}
   settle(direction=this.direction){this.goTo(direction>0?Math.ceil(this.target-.001):Math.floor(this.target+.001));}
+  // Follow the wheel more closely between About and Services. Subdivide long
+  // frames instead of losing elapsed time or taking an unstable spring step.
+  advanceJourney(delta){
+    if(this.progress>2||this.target>2)return this.advance(delta);
+    const elapsed=clamp(delta,0,.15)*2;
+    const steps=Math.ceil(elapsed*60);
+    for(let i=0;i<steps;i++)this.advance(elapsed/steps);
+    return this.progress;
+  }
   advance(delta){
     const dt=clamp(delta,.001,.032),distance=this.target-this.progress;
     const acceleration=90*distance-19*this.velocity;

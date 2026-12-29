@@ -51,21 +51,18 @@
   html .portfolio-experience .services-index { min-width: 0; }
   html .portfolio-experience .services-index h2 { font-size: clamp(44px, 9vw, 66px); margin: 8px 0 24px; }
   html .portfolio-experience .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; margin: 0; }
-  html .portfolio-experience .service-tab { min-width: 0; min-height: 48px; font-size: 12px; gap: 8px; padding: 8px 0; }
+  html .portfolio-experience .service-tab { min-width: 0; min-height: 48px; font-size: 12px; gap: 8px; padding: 8px; width: auto; }
   html .portfolio-experience .service-tab > span { min-width: 17px; font-size: 10px; }
-  html .portfolio-experience .service-tab[aria-pressed=true] { transform: translateX(3px); }
   html .portfolio-experience .deck-space {
     width: calc(100% - 36px); max-width: 480px; height: 320px; min-height: 320px;
     justify-self: center; margin: 8px 36px 60px 0;
     transform: rotateY(-5deg) rotateX(2deg);
   }
-  html .portfolio-experience .deck-shadow { filter: blur(18px); opacity: .65; }
-  html .portfolio-experience .service-card { padding: 24px; box-shadow: 0 14px 28px #0004, inset 1px 1px 0 #b9efa311; }
+  html .portfolio-experience .service-card { padding: 24px; border-radius: 24px; }
   html .portfolio-experience .service-number { font-size: 10px; margin-bottom: 22px; }
   html .portfolio-experience .service-card h3 { font-size: clamp(28px, 6.5vw, 40px); line-height: 1.14; margin-bottom: 16px; overflow-wrap: anywhere; }
   html .portfolio-experience .service-card p { font-size: 13px; line-height: 1.75; }
   html .portfolio-experience .deck-controls { bottom: -56px; }
-  html .portfolio-experience .round-button { width: 44px; height: 44px; }
   html .portfolio-experience .work-layout { display: flex; gap: 22px; }
   html .portfolio-experience .work-heading { align-items: flex-end; gap: 12px; }
   html .portfolio-experience .work-heading > div:first-child { min-width: 0; }
@@ -97,7 +94,7 @@
   html .portfolio-experience .contact-layout { display: flex; align-items: center; text-align: center; }
   html .portfolio-experience .contact-layout h2 { font-size: clamp(44px, 11vw, 82px); line-height: 1.08; margin: 24px 0 32px; }
   html .portfolio-experience .social-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 420px); gap: 12px; margin-bottom: 28px; }
-  html .portfolio-experience .social-links > a { min-width: 0; min-height: 52px; padding: 15px; font-size: 12px; gap: 10px; transform: none; }
+  html .portfolio-experience .social-links > a { min-width: 0; transform: none; }
   html .portfolio-experience .email-label { font-size: 10px; }
   html .portfolio-experience .contact-email { max-width: 100%; font-size: clamp(12px, 3.2vw, 18px); margin: 0; }
   html .portfolio-experience .contact-layout .copyright { font-size: 10px; margin-top: 30px; }
@@ -106,9 +103,6 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px;
     padding: 12px var(--mobile-gutter) max(16px, env(safe-area-inset-bottom, 0px));
   }
-  html .portfolio-experience .journey-controls > .text-link { min-width: 0; font-size: 11px; gap: 6px; }
-  html .portfolio-experience .journey-route { gap: 6px; font-size: 9px; }
-  html .portfolio-experience .journey-route-track { width: 100px; }
   html .portfolio-experience .projects-page {
     padding: calc(112px + env(safe-area-inset-top, 0px)) var(--mobile-gutter) max(40px, env(safe-area-inset-bottom, 0px));
   }
@@ -138,7 +132,6 @@
   html .portfolio-experience[data-mobile-motion=true] .station.is-current { pointer-events: auto; }
   html .portfolio-experience[data-mobile-motion=true] .scene-content { position: absolute; left: var(--mobile-gutter); right: var(--mobile-gutter); bottom: auto; padding-bottom: 10px; transform-origin: 50% 0; }
   html .portfolio-experience[data-mobile-motion=true] .journey-controls { position: absolute; left: 0; right: 0; bottom: 0; min-height: 64px; padding-top: 4px; padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); background: #080b16f5; }
-  html .portfolio-experience[data-mobile-motion=true] .journey-controls > .text-link { padding-block: 4px; }
 
   /* Size content for the actual reading window rather than the whole screen. */
   html .portfolio-experience[data-mobile-motion=true] { --portrait-width: clamp(124px, calc((var(--mobile-content-height, 500px) - 264px) * .8), 290px); }
@@ -153,8 +146,7 @@
   html .portfolio-experience[data-mobile-motion=true] .service-tab { flex: none; min-height: 44px; padding: 8px 10px; font-size: 11px; border: 1px solid var(--line); }
   html .portfolio-experience[data-mobile-motion=true] .service-tab[aria-pressed=true] { transform: none; border-color: var(--lime); }
   html .portfolio-experience[data-mobile-motion=true] .deck-space { height: clamp(250px, calc(var(--mobile-content-height, 500px) - 220px), 320px); min-height: 250px; }
-  html .portfolio-experience[data-mobile-motion=true] .deck-shadow { display: none; }
-  html .portfolio-experience[data-mobile-motion=true] .service-card { padding: 20px; box-shadow: inset 1px 1px 0 #b9efa311; }
+  html .portfolio-experience[data-mobile-motion=true] .service-card { padding: 20px; }
   html .portfolio-experience[data-mobile-motion=true] .service-number { margin-bottom: 12px; }
   html .portfolio-experience[data-mobile-motion=true] .service-card h3 { font-size: 28px; margin-bottom: 12px; }
   html .portfolio-experience[data-mobile-motion=true] .service-card p { font-size: 12.5px; line-height: 1.65; }
@@ -167,7 +159,6 @@
   html .portfolio-experience[data-mobile-motion=true] .project-meta > span { font-size: 10px; }
   html .portfolio-experience[data-mobile-motion=true] .contact-layout h2 { font-size: 44px; margin: 18px 0 20px; }
   html .portfolio-experience[data-mobile-motion=true] .social-links { gap: 10px; margin-bottom: 18px; }
-  html .portfolio-experience[data-mobile-motion=true] .social-links > a { min-height: 48px; padding-block: 12px; }
   html .portfolio-experience[data-mobile-motion=true] .email-label { margin-bottom: 6px; }
   html .portfolio-experience[data-mobile-motion=true] .contact-layout .copyright { margin-top: 18px; }
 
@@ -196,9 +187,7 @@
   html .portfolio-experience .reel-mobile-grid { opacity: .65; }
   html .portfolio-experience .reel-mobile-piece { transform-origin: 50% 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   html .portfolio-experience .reel-mobile-piece svg { display: block; width: 100%; height: 100%; }
-  html .portfolio-experience .reel-controls { position: relative; inset: auto; grid-area: 3 / 1; height: auto; min-height: 52px; grid-template-columns: minmax(0, 1fr) minmax(48px, 20%) auto; gap: 10px; }
-  html .portfolio-experience .reel-controls :is(a, button) { min-height: 44px; font-size: 10px; gap: 5px; white-space: normal; }
-  html .portfolio-experience .reel-timeline { gap: 5px; font-size: 9px; }
+  html .portfolio-experience .reel-controls { position: relative; inset: auto; grid-area: 3 / 1; height: auto; min-height: 52px; grid-template-columns: auto 1fr auto; gap: 15px; }
 
   @media (max-width: 600px) {
     html .portfolio-experience .site-header { gap: 8px; }
@@ -212,8 +201,6 @@
     html .portfolio-experience .service-card { padding: 20px; }
     html .portfolio-experience .service-card h3 { font-size: 27px; }
     html .portfolio-experience .service-card p { font-size: 12px; }
-    html .portfolio-experience .journey-route-track { width: 80px; }
-    html .portfolio-experience .journey-controls > .text-link { font-size: 10px; }
     html .portfolio-experience .all-project-count { font-size: 10px; }
   }
   @media (min-width: 700px) {
@@ -238,7 +225,6 @@
     html .portfolio-experience[data-mobile-motion=true] .service-card p { font-size: 12px; line-height: 1.5; }
     html .portfolio-experience[data-mobile-motion=true] .contact-layout h2 { font-size: 36px; margin: 12px 0 16px; }
     html .portfolio-experience[data-mobile-motion=true] .social-links { gap: 8px; margin-bottom: 12px; }
-    html .portfolio-experience[data-mobile-motion=true] .social-links > a { min-height: 44px; padding: 10px 12px; font-size: 11px; }
     html .portfolio-experience[data-mobile-motion=true] .contact-layout .copyright { margin-top: 12px; font-size: 9px; }
     html .portfolio-experience .reel-stage { gap: 10px; padding-top: calc(var(--site-header-height, 68px) + 10px); }
     html .portfolio-experience .reel-role { font-size: 9px; margin-bottom: 6px; }
@@ -272,7 +258,6 @@
     html .portfolio-experience[data-mobile-motion=true] .contact-layout > .eyebrow { grid-area: 1 / 1; }
     html .portfolio-experience[data-mobile-motion=true] .contact-layout h2 { grid-area: 2 / 1; font-size: 36px; margin: 0; }
     html .portfolio-experience[data-mobile-motion=true] .social-links { grid-area: 1 / 2 / 3 / 3; margin: 0; gap: 8px; }
-    html .portfolio-experience[data-mobile-motion=true] .social-links > a { min-height: 44px; padding: 10px 12px; font-size: 11px; }
     html .portfolio-experience[data-mobile-motion=true] .email-label { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
     html .portfolio-experience[data-mobile-motion=true] .contact-email { grid-area: 3 / 1 / 4 / 3; font-size: 12px; }
     html .portfolio-experience[data-mobile-motion=true] .contact-layout .copyright { grid-area: 4 / 1 / 5 / 3; font-size: 9px; margin-top: 6px; }
@@ -303,6 +288,4 @@
   @media (prefers-reduced-motion: reduce) {
     html .portfolio-experience .director-reel[data-ready] { height: 100svh; }
   }
-  html .portfolio-experience .social-links > a.social-link--bubble { min-height: 44px; padding: 10px 12px; gap: 10px; transform: none; }
-  html .portfolio-experience .social-bubble-icon { width: 24px; height: 24px; }
 }

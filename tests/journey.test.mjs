@@ -83,3 +83,31 @@ test('social destinations use the direct original profile URLs', () => {
   assert.equal(copy.socials.find(s => s.name === 'Instagram').url, 'https://www.instagram.com/seif_eldin0/')
   assert.equal(copy.socials.find(s => s.name === 'LinkedIn').url, 'https://www.linkedin.com/in/seif-ahmed-a62b3a212/')
 })
+
+test('About and Services follow the same scroll on fast and slow displays', () => {
+  for (const [from, to] of [[1, 2], [2, 1]]) {
+    const fast = new JourneyController(from, 8)
+    const slow = new JourneyController(from, 8)
+    fast.goTo(to)
+    slow.goTo(to)
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 6; j++) fast.advanceJourney(1 / 60)
+      slow.advanceJourney(.1)
+      assert.ok(Math.abs(fast.progress - slow.progress) < .001)
+      assert.ok(slow.progress >= 1 && slow.progress <= 2)
+    }
+    assert.ok(Math.abs(slow.progress - to) < .01)
+  }
+})
+
+test('the remaining desktop transitions keep their original timing', () => {
+  for (const [from, to] of [[2, 3], [3, 2], [3, 4], [4, 3]]) {
+    const original = new JourneyController(from, 8)
+    const journey = new JourneyController(from, 8)
+    original.goTo(to)
+    journey.goTo(to)
+    for (const dt of [.016, .03, .05, .12]) {
+      assert.equal(journey.advanceJourney(dt), original.advance(dt))
+    }
+  }
+})

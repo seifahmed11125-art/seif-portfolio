@@ -41,7 +41,7 @@ export function mountHeroScene(hero,doc=document,win=window){
   const stage=hero.querySelector('.reel-stage'),work=hero.querySelector('.reel-work'),media=hero.querySelector('.reel-media');
   const intro=hero.querySelector('.reel-intro'),statement=hero.querySelector('.reel-statement'),grid=hero.querySelector('.reel-grid'),guides=hero.querySelector('.reel-guides');
   const mobileArt=hero.querySelector('.reel-mobile-art'),mobileGrid=hero.querySelector('.reel-mobile-grid'),mobilePieces=Array.from(hero.querySelectorAll('[data-logo-part]'));
-  const counter=hero.querySelector('.reel-counter'),cueText=hero.querySelector('.reel-cue-text'),cueArrow=hero.querySelector('.reel-cue-arrow'),progressBar=hero.querySelector('.reel-progress i');
+  const counter=hero.querySelector('.reel-counter'),cueText=hero.querySelector('.reel-cue-text'),progressBar=hero.querySelector('.reel-progress i');
   const reduced=win.matchMedia('(prefers-reduced-motion: reduce)'),compact=win.matchMedia(MOBILE_LAYOUT_QUERY);
   let pending=0,top=0,length=1,previous=-1,phase=-1,paintedMobile=null;
   const style=(element,property,value)=>{if(element&&element.style[property]!==value)element.style[property]=value;};
@@ -72,7 +72,7 @@ export function mountHeroScene(hero,doc=document,win=window){
     hero.dataset.progress=state.vars['reel-progress'];
     if(phase!==state.phase){
       phase=state.phase;hero.dataset.phase=String(phase);counter.textContent='0'+(phase+1);
-      cueText.textContent=labels[phase];cueArrow.textContent=phase===2?'↺':'↓';
+      cueText.textContent=labels[phase];
     }
     if(work.inert!==state.workHidden)work.inert=state.workHidden;
   }

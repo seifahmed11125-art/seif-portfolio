@@ -1,9 +1,46 @@
-const logoPaths = [
-  'M158 94H331V126C331 155 308 178 279 178H115V137C115 113 134 94 158 94Z',
-  'M115 178H275C306 178 331 203 331 234V262H170C140 262 115 237 115 207V178Z',
-  'M168 262H331V294C331 323 308 346 279 346H115V315C115 286 139 262 168 262Z',
-]
-const seams = ['M115 137H331', 'M116 179L330 261', 'M115 315H331']
+import Arrow from './Arrow'
+
+const pieces = ['a', 'b', 'c'] as const
+const contour = 'M161 94H319Q331 94 331 106V124C331 155 307 177.4 278 177.4H127Q115 177.4 115 165V140C115 114.6 135.6 94 161 94Z'
+
+// Each mobile layer is an independent SVG. Keep its gradients local so
+// it can still render when the desktop mark is hidden.
+function GlassPiece({ index, id }: { index: number; id: string }) {
+  const middle = index === 1
+  const transform = `translate(0 ${84 * index})${middle ? ' translate(446 0) scale(-1 1)' : ''}`
+  return <>
+    <path d={contour} transform={transform} fill={`url(#${id}-base)`} />
+    <defs>
+      <linearGradient id={`${id}-base`} x2=".12" y2="1">
+        <stop stopColor="#ccffaa" stopOpacity=".94" />
+        <stop offset=".38" stopColor="#adee90" stopOpacity=".47" />
+        <stop offset=".66" stopColor="#a5ec92" stopOpacity=".31" />
+        <stop offset="1" stopColor="#acfa93" stopOpacity=".74" />
+      </linearGradient>
+      <clipPath id={`${id}-cut`}><path d={contour} /></clipPath>
+    </defs>
+    <g transform={transform} clipPath={`url(#${id}-cut)`}>
+      <image href="/journey/glass-rim.svg" x="115" y={middle ? 10 : 94} width="216" height="168" />
+    </g>
+  </>
+}
+
+function GlassDot({ mobile = false }: { mobile?: boolean }) {
+  const id = mobile ? 'mobile-orb' : 'reel-orb'
+  return <>
+    <defs>
+      <radialGradient id={id} cx=".31" cy=".2" r=".82">
+        <stop stopColor="#fff" />
+        <stop offset=".13" stopColor="#eaffd0" />
+        <stop offset=".36" stopColor="#bef7a3" stopOpacity=".93" />
+        <stop offset=".76" stopColor="#93dc78" stopOpacity=".64" />
+        <stop offset=".94" stopColor="#bef79e" stopOpacity=".93" />
+        <stop offset="1" stopColor="#edffdf" />
+      </radialGradient>
+    </defs>
+    <circle className={mobile ? undefined : 'reel-mark-dot'} cx="359" cy="325" r="21" fill={`url(#${id})`} />
+  </>
+}
 
 function MobileLogo() {
   return <div className="reel-mobile-art" aria-hidden="true">
@@ -15,11 +52,10 @@ function MobileLogo() {
       <path d="M220 21V419M21 220H419M54 54L386 386M386 54L54 386" stroke="currentColor" strokeOpacity=".17" />
       <path d="M79 136H361M79 220H361M79 304H361" stroke="currentColor" strokeOpacity=".46" strokeDasharray="3 4" />
     </svg>
-    {['a', 'b', 'c', 'dot'].map((part, index) => <div key={part} className="reel-mobile-piece" data-logo-part={part}>
-      <svg viewBox="0 0 440 440" fill="none">{index < 3 ? <>
-        <path d={logoPaths[index]} fill="#b9efa3" stroke="#0a0a0f" strokeWidth="1.25" />
-        <path d={seams[index]} stroke="#171d2c" strokeOpacity=".22" />
-      </> : <circle cx="359" cy="325" r="21" fill="#b9efa3" />}</svg>
+    {[...pieces, 'dot'].map((part, index) => <div key={part} className="reel-mobile-piece" data-logo-part={part}>
+      <svg viewBox="0 0 440 440" fill="none">{index < pieces.length
+        ? <GlassPiece index={index} id={`mobile-piece-${part}`} />
+        : <GlassDot mobile />}</svg>
     </div>)}
   </div>
 }
@@ -43,23 +79,14 @@ export default function HeroMarkup() {
               <path d="M79 136H361M79 220H361M79 304H361" stroke="currentColor" strokeOpacity=".46" strokeDasharray="3 4" />
               <path d="M39 55V39H55M385 39H401V55M401 385V401H385M55 401H39V385" stroke="currentColor" strokeWidth="1.4" />
             </g>
-            <g className="reel-piece reel-piece-a">
-              <path d={logoPaths[0]} />
-              <path className="reel-piece-seam" d="M115 137H331" />
-            </g>
-            <g className="reel-piece reel-piece-b">
-              <path d={logoPaths[1]} />
-              <path className="reel-piece-seam" d="M116 179L330 261" />
-            </g>
-            <g className="reel-piece reel-piece-c">
-              <path d={logoPaths[2]} />
-              <path className="reel-piece-seam" d="M115 315H331" />
-            </g>
-            <circle className="reel-mark-dot" cx="359" cy="325" r="21" />
+            {pieces.map((part, index) => <g key={part} className={`reel-piece reel-piece-${part}`}>
+              <GlassPiece index={index} id={`reel-piece-${part}`} />
+            </g>)}
+            <GlassDot />
           </svg>
           <MobileLogo />
         </div>
-        <div className="reel-guides" aria-hidden="true"><span /><span /><span /><span /></div>
+        <div className="reel-guides" aria-hidden="true" />
         <div className="reel-intro">
           <p className="reel-role"><span /> DESIGN &amp; VISUALS</p>
           <h1 id="home-title">Seif<br />{' '}El Din</h1>
@@ -70,11 +97,11 @@ export default function HeroMarkup() {
           <p className="reel-line">Creative<br />{' '}Designer</p>
         </div>
         <div className="reel-controls">
-          <button type="button" className="reel-cue"><span className="reel-cue-arrow" aria-hidden="true">↓</span> <span className="reel-cue-text">Scroll to assemble</span></button>
+          <button type="button" className="reel-cue glass-button nav-button"><span className="nav-orb reel-cue-arrow" aria-hidden="true"><Arrow direction="down" /></span> <span className="reel-cue-text">Scroll to assemble</span></button>
           <div className="reel-timeline" aria-hidden="true">
-            <span className="reel-counter">01</span><div className="reel-progress"><i /></div><span>03</span>
+            <span className="reel-counter">01</span><div className="reel-progress"><i /><b /><b /><b /></div><span>03</span>
           </div>
-          <a href="#about" data-station="1" className="reel-next">About me</a>
+          <a href="#about" data-station="1" className="reel-next glass-button nav-button">About me<span className="nav-orb"><Arrow /></span></a>
         </div>
       </div>
     </section>

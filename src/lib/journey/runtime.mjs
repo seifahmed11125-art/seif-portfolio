@@ -25,6 +25,7 @@ export function mountApp(doc=document,win=window,data){
   const scenes=stations.map(station=>station.querySelector('.scene-content'));
   const shell=$('.journey-shell');
   const travel=$('.journey-scroll');
+  const routeProgress=$('.journey-route-progress');
   const dialog=$('.project-dialog');
   const inlinePlayers=createInlinePlayers(root);
   let activeStation=-1;
@@ -211,10 +212,8 @@ export function mountApp(doc=document,win=window,data){
     setText($('.station-number'),String(index+1).padStart(2,'0'));
     const back=$('.journey-back'),next=$('.journey-next');
     back.disabled=index===0;
-    back.replaceChildren();
-    const arrow=doc.createElement('span'),label=doc.createElement('span');
-    arrow.textContent='←';arrow.setAttribute('aria-hidden','true');label.textContent=names[Math.max(0,index-1)];back.append(arrow,label);
-    setText(next.querySelector('span'),index===4?'Home':names[index+1]);
+    setText(back.querySelector('.station-label'),names[Math.max(0,index-1)]);
+    setText(next.querySelector('.station-label'),index===4?'Home':names[index+1]);
     setText($('.station-announcement'),names[index]);
   }
   function updateJourney(force=false){
@@ -225,7 +224,7 @@ export function mountApp(doc=document,win=window,data){
       controller.progress=controller.target=selected;controller.velocity=0;
       shell.dataset.direction=controller.direction>0?'forward':'backward';
       shell.dataset.progress=String(selected);
-      $('.journey-route-progress').style.transform='scaleX('+selected/4+')';
+      routeProgress.style.transform='scaleX('+selected/4+')';
       return;
     }
     const progress=controller.progress;
@@ -238,15 +237,15 @@ export function mountApp(doc=document,win=window,data){
     stations.forEach(station=>{
       const index=Number(station.dataset.index),pose=stationPose(index,progress,width,height);
       const visible=reduced?index===selected:pose.visible;
-      if(mobileMotion&&!force&&!visible&&station.style.visibility==='hidden')return;
+      if(force||selectedChanged){station.classList.toggle('is-current',index===selected);station.setAttribute('aria-hidden',String(index!==selected));}
+      if(!force&&!visible&&station.style.visibility==='hidden')return;
       setStyle(station,'visibility',visible?'visible':'hidden');
       setStyle(station,'opacity',String(reduced?1:pose.opacity));
       setStyle(station,'transform',reduced?'none':'translate3d('+pose.x+'px,'+pose.y+'px,'+pose.z+'px) rotateY('+pose.rotation+'deg)');
-      if(force||selectedChanged){station.classList.toggle('is-current',index===selected);station.setAttribute('aria-hidden',String(index!==selected));}
       if(station.inert!==(index!==selected||!visible))station.inert=index!==selected||!visible;
       setStyle(station,'willChange',mobileMotion&&visible&&mobileState.traveling?'transform, opacity':'auto');
     });
-    $('.journey-route-progress').style.transform='scaleX('+progress/4+')';
+    routeProgress.style.transform='scaleX('+progress/4+')';
     shell.dataset.progress=progress.toFixed(4);
   }
   function goTo(index,hash=true,instant=false){
@@ -393,9 +392,9 @@ export function mountApp(doc=document,win=window,data){
     if(disposed||doc.hidden||!journeyVisible||dialog.open){previousFrame=0;return;}
     if(mobileMotion){updateJourney();previousFrame=0;return;}
     if(mobileLayout)return;
-    const dt=previousFrame?Math.min((now-previousFrame)/1000,.032):.016;
+    const dt=previousFrame?(now-previousFrame)/1000:.016;
     previousFrame=now;
-    if(!reduced)controller.advance(dt);
+    if(!reduced)controller.advanceJourney(dt);
     pointer.x+=(pointer.tx-pointer.x)*.16;pointer.y+=(pointer.ty-pointer.y)*.16;
     updateJourney();
     const moving=Math.abs(controller.target-controller.progress)>.0002||Math.abs(controller.velocity)>.002;
